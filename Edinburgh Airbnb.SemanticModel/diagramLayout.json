@@ -1,0 +1,97 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 126.40809188416846,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 727.40458782776534,
+            "y": 508.078064415245
+          },
+          "nodeIndex": "calendar",
+          "nodeLineageTag": "97669471-0d41-4269-a909-295d0d92d7c6",
+          "size": {
+            "height": 181.03878621737476,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 302.6012511715337,
+            "y": 589.60735129808427
+          },
+          "nodeIndex": "listings",
+          "nodeLineageTag": "7a5ccac7-4d07-4231-ae02-a145d8f8c384",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 344.62390061527026
+          },
+          "nodeIndex": "neighbourhoods",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 495.02651554008105,
+            "y": 67.944349387740544
+          },
+          "nodeIndex": "reviews",
+          "nodeLineageTag": "43cb6eb7-0004-43a2-9d2a-eee98bb958a0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 852.37760857767012,
+            "y": 156.35437937422569
+          },
+          "nodeIndex": "Key Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1136.3776085776701,
+            "y": 156.35437937422569
+          },
+          "nodeIndex": "dates",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234059,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

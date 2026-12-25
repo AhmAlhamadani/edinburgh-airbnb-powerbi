@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Edinburgh Airbnb"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7a6c5834-184b-422f-8838-b6412a50ced8"
+  }
+}

@@ -1,0 +1,20 @@
+relationship calendar_listing
+	fromColumn: calendar.listing_id
+	toColumn: listings.listing_id
+
+relationship reviews_listing
+	fromColumn: reviews.listing_id
+	toColumn: listings.listing_id
+
+relationship listing_neighbourhood
+	fromColumn: listings.neighbourhood
+	toColumn: neighbourhoods.neighbourhood
+
+relationship calendar_date
+	fromColumn: calendar.date
+	toColumn: dates.date
+
+relationship reviews_date
+	fromColumn: reviews.review_date
+	toColumn: dates.date
+

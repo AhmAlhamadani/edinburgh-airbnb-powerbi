@@ -1,0 +1,232 @@
+/// Holds the report's measures.
+table 'Key Measures'
+	lineageTag: 07da4ecd-fe93-45ff-8872-818c0b22640d
+
+	/// Number of Airbnb listings.
+	measure Listings = COUNTROWS(listings)
+		formatString: #,0
+		displayFolder: Supply
+		lineageTag: c3c1f636-7cdb-4f76-9d23-d831b567addd
+
+	/// Share of listings that are entire homes or flats.
+	measure 'Entire Home %' = DIVIDE(CALCULATE([Listings], KEEPFILTERS(listings[room_type] = "Entire home/apt")), [Listings])
+		formatString: 0.0%
+		displayFolder: Supply
+		lineageTag: 406a6a8e-2aff-4bfc-8a2c-a38747073372
+
+	/// Share of listings displaying a licence number. Not showing one does not prove a listing is unlicensed.
+	measure 'Licence Number Shown %' = DIVIDE(CALCULATE([Listings], KEEPFILTERS(listings[licence_status] = "Number shown")), [Listings])
+		formatString: 0.0%
+		displayFolder: Supply
+		lineageTag: 4327cf9e-fcce-405f-a901-7826921f203c
+
+	/// Median nightly price. Listings with no price are ignored.
+	measure 'Median Price' = MEDIAN(listings[price_per_night])
+		formatString: "£"#,0
+		displayFolder: Price
+		lineageTag: d9635218-e099-403e-af82-2a53915dbdd2
+
+	/// Average nightly price, leaving out listings above £2,000.
+	measure 'Average Price excl. Outliers' = CALCULATE(AVERAGE(listings[price_per_night]), KEEPFILTERS(listings[is_price_outlier] = FALSE()))
+		formatString: "£"#,0
+		displayFolder: Price
+		lineageTag: d532ba57-0289-4f6d-9ced-96cf08e925ed
+
+	/// Share of listings with a price, to show how complete the price data is.
+	measure 'Listings with Price %' = DIVIDE(COUNT(listings[price_per_night]), [Listings])
+		formatString: 0.0%
+		displayFolder: Price
+		lineageTag: 6d77a053-7f26-4ce8-87b0-ad5ff180ac86
+
+	/// Number of different hosts.
+	measure Hosts = DISTINCTCOUNT(listings[host_id])
+		formatString: #,0
+		displayFolder: Hosts
+		lineageTag: 0c627f44-a3ab-4fdd-9e81-1917947068c3
+
+	/// Share of listings run by a superhost.
+	measure 'Superhost %' = DIVIDE(CALCULATE([Listings], KEEPFILTERS(listings[is_superhost] = TRUE())), [Listings])
+		formatString: 0.0%
+		displayFolder: Hosts
+		lineageTag: 59efc745-5347-4000-b4de-a56d2bf1729f
+
+	/// Share of listings whose host has more than one Edinburgh listing.
+	measure 'Multi-listing Host %' = DIVIDE(CALCULATE([Listings], KEEPFILTERS(listings[host_edinburgh_listings] > 1)), [Listings])
+		formatString: 0.0%
+		displayFolder: Hosts
+		lineageTag: 9a11c949-e247-4d19-a777-c6688c011bd9
+
+	/// Average guest rating out of 5. Listings with no reviews are ignored.
+	measure 'Average Rating' = AVERAGE(listings[review_scores_rating])
+		formatString: 0.00
+		displayFolder: Reviews
+		lineageTag: 55715af8-54b8-44cd-ac27-7f7c9074bb38
+
+	/// Number of reviews. A guide to demand, not a count of bookings.
+	measure Reviews = COUNTROWS(reviews)
+		formatString: #,0
+		displayFolder: Reviews
+		lineageTag: f3a56bfb-a81f-4346-b2ab-4657e177c284
+
+	/// Reviews in the same dates one year earlier. Part-years are compared like for like.
+	measure 'Reviews Previous Year' =
+			VAR LastReview = CALCULATE(MAX(reviews[review_date]), REMOVEFILTERS())
+			RETURN
+			    IF(
+			        HASONEVALUE(dates[year]),
+			        CALCULATE(
+			            [Reviews],
+			            CALCULATETABLE(
+			                SAMEPERIODLASTYEAR(dates[date]),
+			                KEEPFILTERS(dates[date] <= LastReview)
+			            )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Reviews
+		lineageTag: 985efe70-95d8-425a-8ba5-7c5a1b7e95cf
+
+	/// Change in reviews against the same dates one year earlier.
+	measure 'Reviews YoY %' =
+			VAR PriorReviews = [Reviews Previous Year]
+			RETURN
+			    IF(NOT ISBLANK(PriorReviews), DIVIDE([Reviews] - PriorReviews, PriorReviews))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Reviews
+		lineageTag: ef053eef-2ae6-4483-bfd7-777b8c1659d3
+
+	/// Calendar nights across all listings.
+	measure 'Listing Nights' = COUNTROWS(calendar)
+		formatString: #,0
+		displayFolder: Availability
+		lineageTag: 038b5e27-60ff-42f3-8606-823edfdec171
+
+	/// Nights that are booked or blocked by the host.
+	measure 'Unavailable Nights' = CALCULATE([Listing Nights], KEEPFILTERS(calendar[is_available] = FALSE()))
+		formatString: #,0
+		displayFolder: Availability
+		lineageTag: c236d830-f6fd-455d-ac80-a4635dd50684
+
+	/// Share of nights booked or blocked by the host. Not the same as occupancy.
+	measure 'Unavailability Rate' = DIVIDE([Unavailable Nights], [Listing Nights])
+		formatString: 0.0%
+		displayFolder: Availability
+		lineageTag: 2c1e66af-7d87-4560-91b5-b4dc48f9ec02
+
+	/// Median of the Inside Airbnb revenue estimate for the last 12 months. An estimate, not actual income.
+	measure 'Median Est. Annual Revenue' = MEDIAN(listings[est_revenue_last_12m])
+		formatString: "£"#,0
+		displayFolder: Revenue
+		lineageTag: 19636c62-76e5-4798-99d7-927354172088
+
+	/// Median price, shown only where at least 10 listings have a price.
+	measure 'Median Price (10+ prices)' = IF(COUNT(listings[price_per_night]) >= 10, [Median Price])
+		formatString: "£"#,0
+		displayFolder: Chart Helpers
+		lineageTag: a5276274-2582-48bf-ab76-f44453c5809b
+
+	/// Listings, shown only for the ten largest neighbourhoods.
+	measure 'Top 10 Neighbourhoods by Listings' =
+			VAR Position = RANKX(ALLSELECTED(neighbourhoods), [Listings])
+			RETURN
+			    IF(Position <= 10, [Listings])
+		formatString: #,0
+		displayFolder: Chart Helpers
+		lineageTag: 2f8a1f77-26be-4708-8c8d-de4eecd537b1
+
+	/// Median estimated revenue for the top 10 neighbourhoods with at least 50 listings.
+	measure 'Top 10 Neighbourhoods by Revenue' =
+			VAR Eligible = FILTER(ALLSELECTED(neighbourhoods), [Listings] >= 50)
+			VAR Position = RANKX(Eligible, [Median Est. Annual Revenue])
+			RETURN
+			    IF([Listings] >= 50 && Position <= 10, [Median Est. Annual Revenue])
+		formatString: "£"#,0
+		displayFolder: Chart Helpers
+		lineageTag: 004164a7-09c8-40c7-9b39-2ef01fbe0c18
+
+	/// Share of 2023 to 2025 reviews left in each month. Uses complete years only.
+	measure 'Share of Reviews by Month' =
+			VAR ThisMonth = CALCULATE([Reviews], KEEPFILTERS(dates[year] IN {2023, 2024, 2025}))
+			VAR AllMonths =
+			    CALCULATE(
+			        [Reviews],
+			        KEEPFILTERS(dates[year] IN {2023, 2024, 2025}),
+			        REMOVEFILTERS(dates[month], dates[month_number])
+			    )
+			RETURN
+			    DIVIDE(ThisMonth, AllMonths)
+		formatString: 0.0%
+		displayFolder: Reviews
+		lineageTag: 55a85969-8fd4-42e2-acf6-6f4425cc866f
+
+	/// Reviews so far in the latest year of data.
+	measure 'Reviews This Year' =
+			VAR LatestYear = YEAR(CALCULATE(MAX(reviews[review_date]), REMOVEFILTERS()))
+			RETURN
+			    CALCULATE([Reviews], REMOVEFILTERS(dates), dates[year] = LatestYear)
+		formatString: #,0
+		displayFolder: Reviews
+		lineageTag: 32f42b74-590a-4b80-88a3-34f3f7ba6037
+
+	/// Latest year to date against the same dates one year earlier.
+	measure 'Reviews This Year vs Last' =
+			VAR LatestYear = YEAR(CALCULATE(MAX(reviews[review_date]), REMOVEFILTERS()))
+			RETURN
+			    CALCULATE([Reviews YoY %], REMOVEFILTERS(dates), dates[year] = LatestYear)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Reviews
+		lineageTag: acb5c90f-5816-4aec-8d11-837f3b910e27
+
+	/// Two-bedroom entire homes, shown where there are at least 20.
+	measure 'Two-bed Homes' =
+			VAR Homes = CALCULATE([Listings], KEEPFILTERS(listings[room_type] = "Entire home/apt"), KEEPFILTERS(listings[bedrooms] = 2))
+			RETURN
+			    IF(Homes >= 20, Homes)
+		formatString: #,0
+		displayFolder: Like for Like
+		lineageTag: 5fac8076-1ca8-4df6-b853-fc1fbc4de4bc
+
+	/// Median nightly price of two-bedroom entire homes, where there are at least 20.
+	measure 'Two-bed Median Price' = IF(NOT ISBLANK([Two-bed Homes]), CALCULATE([Median Price], KEEPFILTERS(listings[room_type] = "Entire home/apt"), KEEPFILTERS(listings[bedrooms] = 2)))
+		formatString: "£"#,0
+		displayFolder: Like for Like
+		lineageTag: a24258bb-d676-4719-b4b7-06271b5b7d94
+
+	/// Median estimated revenue of two-bedroom entire homes, where there are at least 20.
+	measure 'Two-bed Median Revenue' = IF(NOT ISBLANK([Two-bed Homes]), CALCULATE([Median Est. Annual Revenue], KEEPFILTERS(listings[room_type] = "Entire home/apt"), KEEPFILTERS(listings[bedrooms] = 2)))
+		formatString: "£"#,0
+		displayFolder: Like for Like
+		lineageTag: 8039efb1-b6ee-48b5-910f-a012748a8db0
+
+	/// Red for the five highest-earning areas, grey for the rest.
+	measure 'Two-bed Colour' = IF(RANKX(ALLSELECTED(neighbourhoods), [Two-bed Median Revenue]) <= 5, "#7D1A2E", "#8494A0")
+		displayFolder: Like for Like
+		lineageTag: d98ac58d-8c8a-4a76-bc27-7efcdeab0502
+
+	/// Median estimated revenue of entire homes only.
+	measure 'Entire Home Median Revenue' = CALCULATE([Median Est. Annual Revenue], KEEPFILTERS(listings[room_type] = "Entire home/apt"))
+		formatString: "£"#,0
+		displayFolder: Like for Like
+		lineageTag: 88c8082c-cd8d-4f7d-9299-ddb55acdbb34
+
+	/// Leaves out sizes with too few homes to compare.
+	measure 'Entire Home Revenue, 1 to 4 Bedrooms' = IF(SELECTEDVALUE(listings[bedrooms]) IN {1, 2, 3, 4}, [Entire Home Median Revenue])
+		formatString: "£"#,0
+		displayFolder: Like for Like
+		lineageTag: 102b5f3d-0d62-47f0-9f29-03de13a4a8ed
+
+	column placeholder
+		dataType: string
+		isHidden
+		lineageTag: 4e9a7023-db93-4f5f-bdbd-cf2e908a5b85
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [placeholder = text], {})
+				in
+				    Source
+

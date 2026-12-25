@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Data\edinburgh-airbnb" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c085345-c4f2-4cb7-9d32-7f33475179b5
+
+	annotation PBI_ResultType = Text
+

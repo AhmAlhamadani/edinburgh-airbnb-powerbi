@@ -1,0 +1,29 @@
+table neighbourhoods
+	lineageTag: e327875f-4679-463b-a0ed-6d3d128ba2f1
+
+	column neighbourhood
+		dataType: string
+		isKey
+		lineageTag: 0f233424-3fa6-481e-821b-4ddd85a456e6
+		summarizeBy: none
+		sourceColumn: neighbourhood
+
+	column area
+		dataType: string
+		lineageTag: 9a20c5f6-ef3b-40af-9353-f71b35145c09
+		summarizeBy: none
+		sourceColumn: area
+
+	partition neighbourhoods = m
+		mode: import
+		source =
+				let
+				    Source = Json.Document(File.Contents(DataFolder & "\neighbourhoods.geojson"), 65001),
+				    Names = List.Transform(Source[features], each [properties][neighbourhood]),
+				    Typed = Table.FromColumns({Names}, type table [neighbourhood = text]),
+				    #"Trimmed text" = Table.TransformColumns(Typed, {{"neighbourhood", Text.Trim, type text}}),
+				    #"Removed blanks and duplicates" = Table.Distinct(Table.SelectRows(#"Trimmed text", each [neighbourhood] <> null and [neighbourhood] <> "")),
+				    #"Added short name" = Table.AddColumn(#"Removed blanks and duplicates", "area", each if [neighbourhood] = "Morningside and Craighouse" then [neighbourhood] else Text.Trim(Text.BeforeDelimiter(Text.BeforeDelimiter([neighbourhood], ","), " and ")), type text)
+				in
+				    #"Added short name"
+

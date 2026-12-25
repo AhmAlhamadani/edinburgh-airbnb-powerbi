@@ -1,0 +1,31 @@
+table reviews
+	lineageTag: 43cb6eb7-0004-43a2-9d2a-eee98bb958a0
+
+	column listing_id
+		dataType: string
+		isHidden
+		lineageTag: b78e0876-499c-48cd-a9f8-096302f66ce9
+		summarizeBy: none
+		sourceColumn: listing_id
+
+	column review_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 8afc9075-61fa-4eed-b043-55e026dac586
+		summarizeBy: none
+		sourceColumn: review_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition reviews = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\reviews.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"listing_id", type text}, {"date", type date}}, "en-US"),
+				    #"Renamed columns" = Table.RenameColumns(Typed, {{"date", "review_date"}})
+				in
+				    #"Renamed columns"
+

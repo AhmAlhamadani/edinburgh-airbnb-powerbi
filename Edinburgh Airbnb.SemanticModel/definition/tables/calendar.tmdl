@@ -1,0 +1,44 @@
+table calendar
+	lineageTag: 97669471-0d41-4269-a909-295d0d92d7c6
+
+	column listing_id
+		dataType: string
+		isHidden
+		lineageTag: 626ec174-58db-488f-9599-308f698f6068
+		summarizeBy: none
+		sourceColumn: listing_id
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 6437d877-4181-4c41-8876-3c4c251d69aa
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_available
+		dataType: boolean
+		lineageTag: 0ebefad2-1573-4a88-97b6-dd2cb7bcc9cb
+		summarizeBy: none
+		sourceColumn: is_available
+
+	column minimum_nights
+		dataType: int64
+		lineageTag: e714c9f6-48f8-49bb-8931-393b89fdd038
+		sourceColumn: minimum_nights
+
+	partition calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\calendar.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Flags = Table.TransformColumns(Headers, List.Transform({"available"}, (c) => {c, each if _ = "t" then true else if _ = "f" then false else null, type logical})),
+				    Typed = Table.TransformColumnTypes(Flags, {{"listing_id", type text}, {"date", type date}, {"available", type logical}, {"minimum_nights", Int64.Type}, {"maximum_nights", Int64.Type}}, "en-US"),
+				    #"Removed maximum nights" = Table.RemoveColumns(Typed, {"maximum_nights"}),
+				    #"Renamed columns" = Table.RenameColumns(#"Removed maximum nights", {{"available", "is_available"}})
+				in
+				    #"Renamed columns"
+

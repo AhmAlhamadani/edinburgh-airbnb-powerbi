@@ -1,0 +1,4 @@
+**/.pbi/
+*.csv
+*.csv.gz
+*.geojson

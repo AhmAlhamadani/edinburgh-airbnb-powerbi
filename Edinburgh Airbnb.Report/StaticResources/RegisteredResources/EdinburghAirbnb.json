@@ -1,0 +1,97 @@
+{
+  "name": "Edinburgh madder and white",
+  "dataColors": [
+    "#7D1A2E",
+    "#8494A0",
+    "#24313A",
+    "#B5686F",
+    "#C9D0D5",
+    "#55636E"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#24313A",
+  "tableAccent": "#7D1A2E",
+  "textClasses": {
+    "label": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 10,
+      "color": "#55636E"
+    },
+    "title": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 13,
+      "color": "#24313A"
+    },
+    "callout": {
+      "fontFace": "Trebuchet MS",
+      "fontSize": 22,
+      "color": "#24313A"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontSize": 13,
+            "bold": true,
+            "fontFamily": "Trebuchet MS",
+            "fontColor": {
+              "solid": {
+                "color": "#24313A"
+              }
+            },
+            "titleWrap": true
+          }
+        ],
+        "subTitle": [
+          {
+            "fontSize": 10,
+            "fontFamily": "Trebuchet MS",
+            "fontColor": {
+              "solid": {
+                "color": "#55636E"
+              }
+            },
+            "titleWrap": true
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

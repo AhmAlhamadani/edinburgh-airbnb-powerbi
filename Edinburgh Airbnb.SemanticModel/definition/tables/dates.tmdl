@@ -1,0 +1,107 @@
+/// One row per day, covering whole years from the first review to the last calendar night.
+table dates
+	lineageTag: b3a51933-3ec0-4b64-94b4-b80a8cfe6ec9
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 0bf031d1-ede2-41d5-b01c-00b7addc7d0b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [date]
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1056b543-c052-43e2-8722-e8c73174fe1f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year]
+
+	column quarter
+		dataType: string
+		lineageTag: 91a2ed74-51de-48cb-b4c1-347029127200
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [quarter]
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6e06d1b-2fc0-4fbd-9661-44f40491152b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [month_number]
+
+	column month
+		dataType: string
+		lineageTag: 7637ca89-58c0-45fc-835f-05c64eae954c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [month]
+		sortByColumn: month_number
+
+	column year_month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5e852f0c-ab31-4d69-9406-a2e77f7158b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year_month_number]
+
+	column year_month
+		dataType: string
+		lineageTag: c4120c56-0a08-4816-ae8e-d544acc8a78f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year_month]
+		sortByColumn: year_month_number
+
+	column weekday_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 015332d1-7a03-414f-8204-1c7ac09943af
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [weekday_number]
+
+	column weekday
+		dataType: string
+		lineageTag: 0f54bc7a-64a8-4146-a00a-fa036c237a67
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [weekday]
+		sortByColumn: weekday_number
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: fa6d9e71-edb3-49ca-99e9-37498f915bea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [is_weekend]
+
+	partition dates = calculated
+		mode: import
+		source =
+				VAR StartDay = DATE(YEAR(MIN(reviews[review_date])), 1, 1)
+				VAR EndDay = DATE(YEAR(MAX(calendar[date])), 12, 31)
+				RETURN
+				    SELECTCOLUMNS(
+				        CALENDAR(StartDay, EndDay),
+				        "date", [Date],
+				        "year", YEAR([Date]),
+				        "quarter", "Q" & QUARTER([Date]),
+				        "month_number", MONTH([Date]),
+				        "month", FORMAT([Date], "mmm", "en-GB"),
+				        "year_month_number", YEAR([Date]) * 100 + MONTH([Date]),
+				        "year_month", FORMAT([Date], "mmm yyyy", "en-GB"),
+				        "weekday_number", WEEKDAY([Date], 2),
+				        "weekday", FORMAT([Date], "ddd", "en-GB"),
+				        "is_weekend", WEEKDAY([Date], 2) >= 6
+				    )
+

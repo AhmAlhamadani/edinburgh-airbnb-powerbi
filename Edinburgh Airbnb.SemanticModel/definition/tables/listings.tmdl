@@ -1,0 +1,338 @@
+table listings
+	lineageTag: 7a5ccac7-4d07-4231-ae02-a145d8f8c384
+
+	column listing_id
+		dataType: string
+		isKey
+		lineageTag: 02a87dd2-b1f2-460e-871b-8c2633f6ac96
+		summarizeBy: none
+		sourceColumn: listing_id
+
+	column listing_url
+		dataType: string
+		lineageTag: dac92a58-4293-4853-886c-830cd5584452
+		summarizeBy: none
+		sourceColumn: listing_url
+
+	column listing_source
+		dataType: string
+		lineageTag: d3587823-630d-4645-8f9e-c1c09ceda05d
+		summarizeBy: none
+		sourceColumn: listing_source
+
+	column listing_name
+		dataType: string
+		lineageTag: 371fd671-0c8b-4ccd-bf29-143a891a97f3
+		summarizeBy: none
+		sourceColumn: listing_name
+
+	column host_id
+		dataType: string
+		lineageTag: 7340e5ea-357e-497e-9a82-dac7f7e22d48
+		summarizeBy: none
+		sourceColumn: host_id
+
+	column host_name
+		dataType: string
+		lineageTag: 8f1efb04-e1b4-4e9f-b963-6fe3221b6f74
+		summarizeBy: none
+		sourceColumn: host_name
+
+	column years_as_host
+		dataType: int64
+		lineageTag: beecdf08-94cd-472d-a9f0-867c53a4390c
+		sourceColumn: years_as_host
+
+	column host_location
+		dataType: string
+		lineageTag: 1809f8b9-7510-4be7-9917-f986bba028b7
+		summarizeBy: none
+		sourceColumn: host_location
+
+	column is_superhost
+		dataType: boolean
+		lineageTag: 4c7336d4-14bb-4645-a961-1554502b2d94
+		summarizeBy: none
+		sourceColumn: is_superhost
+
+	column host_total_listings
+		dataType: int64
+		lineageTag: 4d1d0a27-7f99-4665-bdd6-46b5c129f278
+		sourceColumn: host_total_listings
+
+	column host_identity_verified
+		dataType: boolean
+		lineageTag: 897e09a4-df25-4810-ba6f-89a2ebda11fe
+		summarizeBy: none
+		sourceColumn: host_identity_verified
+
+	column neighbourhood
+		dataType: string
+		lineageTag: e2fff326-5c54-4a56-abd6-aa24715304a8
+		summarizeBy: none
+		sourceColumn: neighbourhood
+
+	column latitude
+		dataType: double
+		lineageTag: f78f0343-7efc-47a9-8372-615767c5cb9d
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		lineageTag: eb43a531-73fd-4768-b85a-1bbe7c2b64ce
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: longitude
+
+	column property_type
+		dataType: string
+		lineageTag: d5dab479-7070-4034-a64f-e5b42cc2c463
+		summarizeBy: none
+		sourceColumn: property_type
+
+	column room_type
+		dataType: string
+		lineageTag: a5e455bb-8abf-49c2-887a-c58c84370058
+		summarizeBy: none
+		sourceColumn: room_type
+
+	column accommodates
+		dataType: int64
+		lineageTag: e16d32bc-0874-4076-a9b4-12b51c5e1785
+		sourceColumn: accommodates
+
+	column bathrooms
+		dataType: double
+		lineageTag: ef1f53a3-50eb-4e5e-8918-2586e6b8bc72
+		sourceColumn: bathrooms
+
+	column bedrooms
+		dataType: int64
+		lineageTag: 9220e050-ab87-45f3-879f-873f78fce52d
+		sourceColumn: bedrooms
+
+	column beds
+		dataType: int64
+		lineageTag: 4c729ff9-7b88-4796-81bd-a3cebf48e168
+		sourceColumn: beds
+
+	column price_per_night
+		dataType: double
+		formatString: "£"#,0.00
+		lineageTag: f27d182f-56be-4ee5-a668-f847ef59603f
+		sourceColumn: price_per_night
+
+	column price_checkin_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e15c3653-633b-4e76-af49-1fcfea6bba48
+		summarizeBy: none
+		sourceColumn: price_checkin_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column minimum_nights
+		dataType: int64
+		lineageTag: 272c0eda-f45c-44ba-9132-27bb518fdf8b
+		sourceColumn: minimum_nights
+
+	column maximum_nights
+		dataType: int64
+		lineageTag: 5c54c4bf-9987-4b5b-864a-ec6c0dddbc31
+		sourceColumn: maximum_nights
+
+	column has_availability
+		dataType: boolean
+		lineageTag: 076937bc-39c6-4521-9b90-b9f23e752103
+		summarizeBy: none
+		sourceColumn: has_availability
+
+	column availability_30
+		dataType: int64
+		lineageTag: b021db14-d6de-4e78-866f-8a709a74024d
+		sourceColumn: availability_30
+
+	column availability_60
+		dataType: int64
+		lineageTag: 88610376-9553-4fd5-8d35-a3d8d8c9fe09
+		sourceColumn: availability_60
+
+	column availability_90
+		dataType: int64
+		lineageTag: b69a9505-59c8-4980-9087-af7ddab013a5
+		sourceColumn: availability_90
+
+	column availability_365
+		dataType: int64
+		lineageTag: df7506e9-db51-4998-94f3-5ecab8e936cd
+		sourceColumn: availability_365
+
+	column reviews_total
+		dataType: int64
+		lineageTag: 02afaf7b-80ce-4979-9e7e-2488fe7a0f11
+		sourceColumn: reviews_total
+
+	column reviews_last_12m
+		dataType: int64
+		lineageTag: 6cfec7b7-ab9c-4542-8ba6-8cac7100a1bb
+		sourceColumn: reviews_last_12m
+
+	column reviews_last_30d
+		dataType: int64
+		lineageTag: d2081a3c-ec0e-43da-b683-7fe3fe0aba7d
+		sourceColumn: reviews_last_30d
+
+	column number_of_reviews_ly
+		dataType: int64
+		lineageTag: c2bb08d5-3bd7-45e0-a26f-368bc94f1219
+		sourceColumn: number_of_reviews_ly
+
+	column est_nights_booked_last_12m
+		dataType: int64
+		lineageTag: 7e141894-bc95-4140-ad1a-0633e9e1c93a
+		sourceColumn: est_nights_booked_last_12m
+
+	column est_revenue_last_12m
+		dataType: int64
+		lineageTag: 87e8e64c-8df0-4386-a7f0-5ca5ed290e98
+		sourceColumn: est_revenue_last_12m
+
+	column first_review
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6501b3ca-81d9-47e3-b585-140c7a67505a
+		summarizeBy: none
+		sourceColumn: first_review
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_review
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 98eb851d-0579-4283-86f1-f115fa8bd453
+		summarizeBy: none
+		sourceColumn: last_review
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column review_scores_rating
+		dataType: double
+		lineageTag: 914cdf88-5e7c-46bf-ab28-027ac05ea180
+		sourceColumn: review_scores_rating
+
+	column review_scores_accuracy
+		dataType: double
+		lineageTag: 819b02e6-bfac-473d-a1f4-d614d035332f
+		sourceColumn: review_scores_accuracy
+
+	column review_scores_cleanliness
+		dataType: double
+		lineageTag: 4beabc75-3809-4bc8-90c3-f5ec6732d884
+		sourceColumn: review_scores_cleanliness
+
+	column review_scores_checkin
+		dataType: double
+		lineageTag: 764dff21-44de-4054-84d7-d45c82518101
+		sourceColumn: review_scores_checkin
+
+	column review_scores_communication
+		dataType: double
+		lineageTag: 299947ff-b509-475e-8da7-8cd67aaaf861
+		sourceColumn: review_scores_communication
+
+	column review_scores_location
+		dataType: double
+		lineageTag: f1e87311-c5c7-47d7-91eb-053fd789137c
+		sourceColumn: review_scores_location
+
+	column review_scores_value
+		dataType: double
+		lineageTag: 9bef2f23-f9f1-44a1-acdb-8f2be072dfe7
+		sourceColumn: review_scores_value
+
+	column licence_text
+		dataType: string
+		lineageTag: 033fc276-da63-4490-850a-3991fcc738b3
+		summarizeBy: none
+		sourceColumn: licence_text
+
+	column host_edinburgh_listings
+		dataType: int64
+		lineageTag: 9e35f90b-806b-4fad-9df4-8e36a393b216
+		sourceColumn: host_edinburgh_listings
+
+	column reviews_per_month
+		dataType: double
+		lineageTag: 8c2a7366-02f5-4746-81ad-09fc03e0b7f0
+		sourceColumn: reviews_per_month
+
+	column is_shared_bathroom
+		dataType: boolean
+		lineageTag: 93bd8245-a2b8-43d9-a23c-3d01d90c377c
+		summarizeBy: none
+		sourceColumn: is_shared_bathroom
+
+	column licence_status
+		dataType: string
+		lineageTag: 6973afa1-0dfc-499c-8e10-ab1583dae987
+		summarizeBy: none
+		sourceColumn: licence_status
+
+	column is_price_outlier
+		dataType: boolean
+		lineageTag: 3e5d7a4b-98c2-430f-bd1f-c88faad40414
+		summarizeBy: none
+		sourceColumn: is_price_outlier
+
+	column host_size
+		dataType: string
+		lineageTag: 8fbf42d0-3a4a-4180-a22f-5030b6c1705d
+		summarizeBy: none
+		sourceColumn: host_size
+		sortByColumn: host_size_order
+
+	column host_size_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 46711b59-00fa-4d37-98b4-b89bd5b21c14
+		summarizeBy: none
+		sourceColumn: host_size_order
+
+	column host_type
+		dataType: string
+		lineageTag: 2b4ef492-cf81-4b2c-9d74-2f76d87fcec3
+		summarizeBy: none
+		sourceColumn: host_type
+
+	partition listings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\listings.csv"), [Delimiter = ",", Columns = 90, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Price = Table.TransformColumns(Blanks, {{"price", each if _ = null then null else Text.Remove(_, {"$", ","}), type text}}),
+				    Flags = Table.TransformColumns(Price, List.Transform({"host_is_superhost", "host_has_profile_pic", "host_identity_verified", "has_availability"}, (c) => {c, each if _ = "t" then true else if _ = "f" then false else null, type logical})),
+				    Typed = Table.TransformColumnTypes(Flags, {{"id", type text}, {"listing_url", type text}, {"scrape_id", type text}, {"last_scraped", type date}, {"source", type text}, {"name", type text}, {"description", type text}, {"neighborhood_overview", type text}, {"picture_url", type text}, {"host_id", type text}, {"host_url", type text}, {"host_profile_id", type text}, {"host_profile_url", type text}, {"host_name", type text}, {"host_since", type text}, {"hosts_time_as_user_years", Int64.Type}, {"hosts_time_as_user_months", Int64.Type}, {"hosts_time_as_host_years", Int64.Type}, {"hosts_time_as_host_months", Int64.Type}, {"host_location", type text}, {"host_about", type text}, {"host_response_time", type text}, {"host_response_rate", type text}, {"host_acceptance_rate", type text}, {"host_is_superhost", type logical}, {"host_thumbnail_url", type text}, {"host_picture_url", type text}, {"host_neighbourhood", type text}, {"host_listings_count", Int64.Type}, {"host_total_listings_count", type text}, {"host_verifications", type text}, {"host_has_profile_pic", type logical}, {"host_identity_verified", type logical}, {"neighbourhood", type text}, {"neighbourhood_cleansed", type text}, {"neighbourhood_group_cleansed", type text}, {"latitude", type number}, {"longitude", type number}, {"property_type", type text}, {"room_type", type text}, {"accommodates", Int64.Type}, {"bathrooms", type text}, {"bathrooms_text", type text}, {"bedrooms", Int64.Type}, {"beds", Int64.Type}, {"amenities", type text}, {"price", type number}, {"price_quote_checkin_date", type date}, {"price_quote_checkout_date", type date}, {"price_quote_total_price", type number}, {"price_quote_price_per_night", type number}, {"price_quote_raw", type text}, {"minimum_nights", Int64.Type}, {"maximum_nights", Int64.Type}, {"minimum_minimum_nights", Int64.Type}, {"maximum_minimum_nights", Int64.Type}, {"minimum_maximum_nights", Int64.Type}, {"maximum_maximum_nights", Int64.Type}, {"minimum_nights_avg_ntm", type number}, {"maximum_nights_avg_ntm", type number}, {"calendar_updated", type text}, {"has_availability", type logical}, {"availability_30", Int64.Type}, {"availability_60", Int64.Type}, {"availability_90", Int64.Type}, {"availability_365", Int64.Type}, {"calendar_last_scraped", type date}, {"number_of_reviews", Int64.Type}, {"number_of_reviews_ltm", Int64.Type}, {"number_of_reviews_l30d", Int64.Type}, {"availability_eoy", Int64.Type}, {"number_of_reviews_ly", Int64.Type}, {"estimated_occupancy_l365d", Int64.Type}, {"estimated_revenue_l365d", Int64.Type}, {"first_review", type date}, {"last_review", type date}, {"review_scores_rating", type number}, {"review_scores_accuracy", type number}, {"review_scores_cleanliness", type number}, {"review_scores_checkin", type number}, {"review_scores_communication", type number}, {"review_scores_location", type number}, {"review_scores_value", type number}, {"license", type text}, {"instant_bookable", type text}, {"calculated_host_listings_count", Int64.Type}, {"calculated_host_listings_count_entire_homes", Int64.Type}, {"calculated_host_listings_count_private_rooms", Int64.Type}, {"calculated_host_listings_count_shared_rooms", Int64.Type}, {"reviews_per_month", type number}}, "en-US"),
+				    #"Removed empty columns" = Table.RemoveColumns(Typed, {"neighborhood_overview", "host_since", "host_response_time", "host_response_rate", "host_acceptance_rate", "host_thumbnail_url", "host_neighbourhood", "host_total_listings_count", "neighbourhood", "neighbourhood_group_cleansed", "bathrooms", "calendar_updated", "instant_bookable"}),
+				    #"Removed constant columns" = Table.RemoveColumns(#"Removed empty columns", {"scrape_id", "last_scraped", "host_verifications", "calendar_last_scraped"}),
+				    #"Removed links and IDs" = Table.RemoveColumns(#"Removed constant columns", {"picture_url", "host_url", "host_profile_id", "host_profile_url", "host_picture_url"}),
+				    #"Removed long text" = Table.RemoveColumns(#"Removed links and IDs", {"description", "host_about", "amenities"}),
+				    #"Removed duplicate measures" = Table.RemoveColumns(#"Removed long text", {"price_quote_checkout_date", "price_quote_total_price", "price_quote_price_per_night", "price_quote_raw", "minimum_minimum_nights", "maximum_minimum_nights", "minimum_maximum_nights", "maximum_maximum_nights", "minimum_nights_avg_ntm", "maximum_nights_avg_ntm", "hosts_time_as_user_years", "hosts_time_as_user_months", "hosts_time_as_host_months", "host_has_profile_pic", "calculated_host_listings_count_entire_homes", "calculated_host_listings_count_private_rooms", "calculated_host_listings_count_shared_rooms", "availability_eoy"}),
+				    #"Renamed columns" = Table.RenameColumns(#"Removed duplicate measures", {{"id", "listing_id"}, {"name", "listing_name"}, {"neighbourhood_cleansed", "neighbourhood"}, {"hosts_time_as_host_years", "years_as_host"}, {"host_is_superhost", "is_superhost"}, {"calculated_host_listings_count", "host_edinburgh_listings"}, {"host_listings_count", "host_total_listings"}, {"price", "price_per_night"}, {"price_quote_checkin_date", "price_checkin_date"}, {"license", "licence_text"}, {"number_of_reviews", "reviews_total"}, {"number_of_reviews_ltm", "reviews_last_12m"}, {"number_of_reviews_l30d", "reviews_last_30d"}, {"estimated_occupancy_l365d", "est_nights_booked_last_12m"}, {"estimated_revenue_l365d", "est_revenue_last_12m"}, {"source", "listing_source"}}),
+				    #"Trimmed text" = Table.TransformColumns(#"Renamed columns", {{"listing_name", each if _ = null then null else Text.Trim(Text.Clean(_)), type text}, {"host_name", each if _ = null then null else Text.Trim(Text.Clean(_)), type text}, {"licence_text", each if _ = null then null else Text.Trim(Text.Clean(_)), type text}}),
+				    #"Labelled source" = Table.ReplaceValue(#"Trimmed text", null, "current scrape", Replacer.ReplaceValue, {"listing_source"}),
+				    #"Added bathrooms" = Table.AddColumn(#"Labelled source", "bathrooms", each if [bathrooms_text] = null then null else if Text.Contains([bathrooms_text], "half-bath", Comparer.OrdinalIgnoreCase) then 0.5 else Number.FromText(Text.BeforeDelimiter([bathrooms_text], " "), "en-US"), type number),
+				    #"Added shared bathroom" = Table.AddColumn(#"Added bathrooms", "is_shared_bathroom", each if [bathrooms_text] = null then null else Text.Contains([bathrooms_text], "shared", Comparer.OrdinalIgnoreCase), type logical),
+				    #"Added licence status" = Table.AddColumn(#"Added shared bathroom", "licence_status", each if [licence_text] = null then "Not shown" else if Text.Length(Text.Select([licence_text], {"0".."9"})) >= 5 then "Number shown" else if Text.Contains([licence_text], "exempt", Comparer.OrdinalIgnoreCase) then "Exempt" else "Pending or unclear", type text),
+				    #"Flagged extreme prices" = Table.AddColumn(#"Added licence status", "is_price_outlier", each if [price_per_night] = null then null else [price_per_night] > 2000, type logical),
+				    #"Removed bathrooms text" = Table.RemoveColumns(#"Flagged extreme prices", {"bathrooms_text"}),
+				    #"Added host size" = Table.AddColumn(#"Removed bathrooms text", "host_size", each if [host_edinburgh_listings] = 1 then "1 listing" else if [host_edinburgh_listings] <= 5 then "2 to 5" else if [host_edinburgh_listings] <= 20 then "6 to 20" else "21 or more", type text),
+				    #"Added host size order" = Table.AddColumn(#"Added host size", "host_size_order", each if [host_edinburgh_listings] = 1 then 1 else if [host_edinburgh_listings] <= 5 then 2 else if [host_edinburgh_listings] <= 20 then 3 else 4, Int64.Type),
+				    #"Added host type" = Table.AddColumn(#"Added host size order", "host_type", each if [is_superhost] = true then "Superhost" else "Other host", type text)
+				in
+				    #"Added host type"
+
